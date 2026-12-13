@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MotionScene xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:motion="http://schemas.android.com/apk/res-auto">
+
+    <!-- Переход по свайпу влево -->
+    <Transition
+        motion:constraintSetEnd="@+id/next"
+        motion:constraintSetStart="@+id/start"
+        motion:duration="400">
+        <OnSwipe
+            motion:dragDirection="dragLeft"
+            motion:touchAnchorId="@id/card_teachers" />
+    </Transition>
+
+    <!-- ИСХОДНОЕ СОСТОЯНИЕ -->
+    <ConstraintSet android:id="@+id/start">
+        <Constraint
+            android:id="@id/card_students"
+            android:layout_width="120dp"
+            android:layout_height="150dp"
+            motion:layout_constraintBottom_toBottomOf="parent"
+            motion:layout_constraintEnd_toStartOf="@id/card_teachers"
+            motion:layout_constraintStart_toStartOf="parent"
+            motion:layout_constraintTop_toTopOf="@id/guideline_carousel"
+            android:alpha="0.6"/>
+
+        <Constraint
+            android:id="@id/card_teachers"
+            android:layout_width="150dp"
+            android:layout_height="190dp"
+            motion:layout_constraintBottom_toBottomOf="parent"
+            motion:layout_constraintEnd_toStartOf="@id/card_specialties"
+            motion:layout_constraintStart_toEndOf="@id/card_students"
+            motion:layout_constraintTop_toTopOf="@id/guideline_carousel"
+            android:alpha="1.0" />
+
+        <Constraint
+            android:id="@id/card_specialties"
+            android:layout_width="120dp"
+            android:layout_height="150dp"
+            motion:layout_constraintBottom_toBottomOf="parent"
+            motion:layout_constraintEnd_toEndOf="parent"
+            motion:layout_constraintStart_toEndOf="@id/card_teachers"
+            motion:layout_constraintTop_toTopOf="@id/guideline_carousel"
+            android:alpha="0.6"/>
+    </ConstraintSet>
+
+    <!-- СОСТОЯНИЕ ПОСЛЕ СВАЙПА (Здесь убрали лишние плюсы в ID) -->
+    <ConstraintSet android:id="@+id/next">
+        <Constraint
+            android:id="@id/card_students"
+            android:layout_width="100dp"
+            android:layout_height="120dp"
+            motion:layout_constraintBottom_toBottomOf="parent"
+            motion:layout_constraintEnd_toStartOf="parent"
+            motion:layout_constraintTop_toTopOf="@id/guideline_carousel"
+            android:alpha="0.0"/>
+
+        <Constraint
+            android:id="@id/card_teachers"
+            android:layout_width="120dp"
+            android:layout_height="150dp"
+            motion:layout_constraintBottom_toBottomOf="parent"
+            motion:layout_constraintEnd_toStartOf="@id/card_specialties"
+            motion:layout_constraintStart_toStartOf="parent"
+            motion:layout_constraintTop_toTopOf="@id/guideline_carousel"
+            android:alpha="0.6" />
+
+        <Constraint
+            android:id="@id/card_specialties"
+            android:layout_width="150dp"
+            android:layout_height="190dp"
+            motion:layout_constraintBottom_toBottomOf="parent"
+            motion:layout_constraintEnd_toEndOf="parent"
+            motion:layout_constraintStart_toEndOf="@id/card_teachers"
+            motion:layout_constraintTop_toTopOf="@id/guideline_carousel"
+            android:alpha="1.0"/>
+    </ConstraintSet>
+</MotionScene>
